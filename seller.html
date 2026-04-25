@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vault Analytics | Circuify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="seller.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="icon">✨</span> Circuify
+        </div>
+        <div class="nav-buttons">
+            <span class="portal-label">Gringotts Seller Portal</span>
+            <button class="btn-secondary" onclick="window.location.href='role.html'">Use Floo Network</button>
+        </div>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="header-action">
+            <h2>Magical Enterprise Analytics</h2>
+            <button class="btn-primary" style="padding: 1rem 1.5rem; font-size: 1.1rem;">+ Register New Byproduct</button>
+        </div>
+
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-title"><span>📦</span> Total Waste Listed</div>
+                <div class="kpi-value">1,240 T</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title"><span>💰</span> Galleons Earned</div>
+                <div class="kpi-value">18.4K G</div>
+            </div>
+            <div class="kpi-card">
+                <div class="kpi-title"><span>🔥</span> Dragon-fire Eq. Diverted</div>
+                <div class="kpi-value">320 T</div>
+            </div>
+            <div class="kpi-card green-score">
+                <div class="kpi-title"><span>🌿</span> Herbology Score</div>
+                <div class="kpi-value emerald-text">Outstanding (O)</div>
+            </div>
+        </div>
+
+        <div class="dashboard-panels">
+            <div class="panel">
+                <h3>Active Marketplace Charms</h3>
+                
+                <div class="data-row">
+                    <div>
+                        <strong>Welsh Green Scales (Batch A)</strong>
+                        <p class="row-subtitle">Dragon Scale Metals • 50 Tonnes</p>
+                    </div>
+                    <div class="badge-container">
+                        <span class="status-badge badge-warning">Owl Sent</span>
+                    </div>
+                </div>
+                
+                <div class="data-row">
+                    <div>
+                        <strong>Polyjuice Preparation Residue</strong>
+                        <p class="row-subtitle">Potion Residues • 15 Tonnes</p>
+                    </div>
+                    <div class="badge-container">
+                        <span class="status-badge badge-success">Contract Sealed</span>
+                    </div>
+                </div>
+
+                <div class="data-row">
+                    <div>
+                        <strong>Discarded Hogwarts Robes</strong>
+                        <p class="row-subtitle">Wizard Robes • 200 Units</p>
+                    </div>
+                    <div class="badge-container">
+                        <span class="status-badge badge-neutral">In Vault</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Gringotts Ledger</h3>
+                <p style="color: #9CA3AF; margin-bottom: 1.5rem; line-height: 1.6;">Your recent magical transactions and environmental impact summary.</p>
+                
+                <div class="data-row" style="padding: 1rem; margin-bottom: 0.5rem;">
+                    <strong>Last Transfer:</strong>
+                    <span style="color: #D9B24B; font-weight: bold;">+450 G</span>
+                </div>
+                
+                <div class="data-row" style="padding: 1rem;">
+                    <strong>Pending Clears:</strong>
+                    <span style="color: #9CA3AF;">120 G</span>
+                </div>
+
+                <div class="growth-metric">
+                    <p><span>📈</span> +15% more materials diverted from the Forbidden Forest this moon cycle.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

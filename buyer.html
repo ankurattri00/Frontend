@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagon Alley | Circuify</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="buyer.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <span class="icon">✨</span> Circuify
+        </div>
+        <div class="nav-buttons">
+            <span class="portal-label">Ministry Buyer Portal</span>
+            <button class="btn-secondary" onclick="window.location.href='role.html'">Use Floo Network</button>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <aside class="sidebar">
+            <h3>Sorting Hat Filters</h3>
+            <div class="filter-group">
+                <label>Waste Category</label>
+                <select>
+                    <option>All Categories</option>
+                    <option>Dragon Scale Metals</option>
+                    <option>Potion Residues</option>
+                    <option>Wand Cores</option>
+                    <option>Herbology Scraps</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label>Quantity Minimum</label>
+                <input type="number" placeholder="e.g. 50 Cauldrons">
+            </div>
+            <div class="filter-group">
+                <label>Distance</label>
+                <select>
+                    <option>Any Distance</option>
+                    <option>Within Hogsmeade</option>
+                    <option>Within 100 Leagues</option>
+                </select>
+            </div>
+            <button class="btn-primary" style="width: 100%; margin-top: 1rem; padding: 1rem;">Cast Filter Charm</button>
+        </aside>
+
+        <section class="marketplace-section">
+            <h2>Available Scrap Treasures</h2>
+            
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="magical-search" class="search-input" placeholder="Search the alley for Ironbelly, Ashwinder, or Unicorn hair...">
+            </div>
+
+            <div class="marketplace-grid" id="marketplace-grid">
+                
+                <div class="listing-card" data-name="Slightly Charred Ironbelly Scales" data-price="450">
+                    <div class="listing-header">
+                        <span class="listing-tag">Dragon Metals</span>
+                        <span class="material-icon">🐉</span>
+                    </div>
+                    <h3>Slightly Charred Ironbelly Scales</h3>
+                    <p class="listing-desc">Consistent monthly output from the Gringotts security division. Highly durable, perfect for armor forging.</p>
+                    <ul class="details-list">
+                        <li>📍 25 leagues away</li>
+                        <li>⚖️ 120 Cauldrons Available</li>
+                    </ul>
+                    <div class="price-row">
+                        <span>450 G</span>
+                    </div>
+                    <button class="btn-secondary add-cart-btn" onclick="triggerCartFlow('Slightly Charred Ironbelly Scales', 450)">Add to Cart</button>
+                </div>
+
+                <div class="listing-card" data-name="Ashwinder Egg Shells" data-price="150">
+                    <div class="listing-header">
+                        <span class="listing-tag">Potion Residue</span>
+                        <span class="material-icon">🧪</span>
+                    </div>
+                    <h3>Ashwinder Egg Shells</h3>
+                    <p class="listing-desc">Collected post-hatching. Fragments still retain extreme heat properties. Handle with dragon-hide gloves.</p>
+                    <ul class="details-list">
+                        <li>📍 Hogsmeade Village</li>
+                        <li>⚖️ 15 Cauldrons Available</li>
+                    </ul>
+                    <div class="price-row">
+                        <span>150 G</span>
+                    </div>
+                    <button class="btn-secondary add-cart-btn" onclick="triggerCartFlow('Ashwinder Egg Shells', 150)">Add to Cart</button>
+                </div>
+
+                <div class="listing-card" data-name="Frayed Unicorn Tail Hairs" data-price="890">
+                    <div class="listing-header">
+                        <span class="listing-tag">Wand Cores</span>
+                        <span class="material-icon">🦄</span>
+                    </div>
+                    <h3>Frayed Unicorn Tail Hairs</h3>
+                    <p class="listing-desc">Offcuts from Ollivanders. Not suitable for wands, but excellent for high-end restorative potion brewing.</p>
+                    <ul class="details-list">
+                        <li>📍 Diagon Alley</li>
+                        <li>⚖️ 3 Ounces Available</li>
+                    </ul>
+                    <div class="price-row">
+                        <span>890 G</span>
+                    </div>
+                    <button class="btn-secondary add-cart-btn" onclick="triggerCartFlow('Frayed Unicorn Tail Hairs', 890)">Add to Cart</button>
+                </div>
+
+                <div class="listing-card" data-name="Mandrake Root Shavings" data-price="85">
+                    <div class="listing-header">
+                        <span class="listing-tag">Herbology</span>
+                        <span class="material-icon">🌿</span>
+                    </div>
+                    <h3>Mandrake Root Shavings</h3>
+                    <p class="listing-desc">Leftover shavings from the Hogwarts Greenhouses. De-activated audio properties, safe for transport.</p>
+                    <ul class="details-list">
+                        <li>📍 Hogwarts Grounds</li>
+                        <li>⚖️ 40 Cauldrons Available</li>
+                    </ul>
+                    <div class="price-row">
+                        <span>85 G</span>
+                    </div>
+                    <button class="btn-secondary add-cart-btn" onclick="triggerCartFlow('Mandrake Root Shavings', 85)">Add to Cart</button>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <a href="cart.html" id="cart-widget" class="cart-widget">
+        🛒 Vault: <span id="cart-count">0</span> Items
+    </a>
+
+    <div class="modal-overlay" id="action-modal">
+        <div class="modal-content">
+            <h3>Item Secured! ✨</h3>
+            <p>The material has been temporarily placed in your holding vault. Would you like to review your items or purchase now?</p>
+            <div class="modal-buttons">
+                <button class="btn-secondary" onclick="closeModal()">Keep Browsing</button>
+                <button class="btn-primary" onclick="window.location.href='cart.html'">View Vault</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Cart from LocalStorage
+        let cart = JSON.parse(localStorage.getItem('circuify_cart')) || [];
+        updateCartWidget();
+
+        // Search Engine Logic
+        document.getElementById('magical-search').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const items = document.querySelectorAll('.listing-card');
+            
+            items.forEach(item => {
+                const itemName = item.getAttribute('data-name').toLowerCase();
+                if(itemName.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+
+        // Add to Cart Logic
+        let pendingItem = null;
+
+        function triggerCartFlow(name, price) {
+            pendingItem = { name: name, price: price };
+            document.getElementById('action-modal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            if(pendingItem) {
+                cart.push(pendingItem);
+                localStorage.setItem('circuify_cart', JSON.stringify(cart));
+                updateCartWidget();
+                pendingItem = null;
+            }
+            document.getElementById('action-modal').style.display = 'none';
+        }
+
+        function updateCartWidget() {
+            const widget = document.getElementById('cart-widget');
+            const count = document.getElementById('cart-count');
+            if(cart.length > 0) {
+                widget.style.display = 'block';
+                count.innerText = cart.length;
+            } else {
+                widget.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
